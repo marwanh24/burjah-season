@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بُرجة — مركز قيادة الموسم</title>
+<style>
+  :root{
+    --navy:#1d4669; --navy2:#16385c; --orange:#ff9933; --bg:#f4f6fa; --card:#ffffff;
+    --text:#17222e; --muted:#6b7a8c; --line:#e3e9f1; --green:#1e9e62; --amber:#d98b00; --red:#d64545;
+    --shadow:0 1px 2px rgba(16,24,40,.05), 0 8px 24px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;font-size:14px}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 60px}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px 0 0}
+  .hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{width:38px;height:38px;border-radius:10px;background:var(--orange);display:grid;place-items:center;font-weight:800;color:var(--navy);font-size:18px}
+  h1{font-size:18px;margin:0;font-weight:700}
+  .sub{font-size:12px;opacity:.75}
+  .btn{background:var(--orange);color:#1b2a3a;border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-family:inherit}
+  .btn:hover{filter:brightness(.96)}
+  .btn.ghost{background:rgba(255,255,255,.12);color:#fff}
+  .btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+  .btn:disabled{opacity:.5;cursor:default}
+  nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px;padding-bottom:0}
+  nav button{background:transparent;border:0;color:#dbe6f2;padding:10px 14px;font-size:14px;cursor:pointer;border-bottom:3px solid transparent;font-family:inherit;white-space:nowrap}
+  nav button.on{color:#fff;border-color:var(--orange);font-weight:700}
+  .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+  .cd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+  .cd .n{font-size:26px;font-weight:800;color:var(--navy)}
+  .cd .l{font-size:12px;color:var(--muted)}
+  .cd .d{font-size:12px;color:var(--muted);margin-top:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+  .kpi .l{color:var(--muted);font-size:12px}
+  .kpi .v{font-size:24px;font-weight:800;margin-top:2px}
+  .kpi .d{font-size:12px;margin-top:2px}
+  .up{color:var(--green)} .down{color:var(--red)}
+  h2{font-size:17px;margin:26px 0 10px}
+  h3{font-size:15px;margin:0 0 8px}
+  .muted{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:13px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+  th{background:#eef3f9;color:#33465c;font-weight:700;font-size:12px;position:sticky;top:0}
+  tr:hover td{background:#fbfdff}
+  .tablewrap{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:560px;box-shadow:var(--shadow)}
+  .chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+  .p0{background:#fde8e8;color:#a51d1d}.p1{background:#fff1de;color:#8a5200}.p2{background:#e8f1fb;color:#1c4f86}.p3{background:#eef0f3;color:#4b5b6b}
+  .st-done{background:#e2f5ea;color:#146c43}.st-todo{background:#eef0f3;color:#4b5b6b}.st-blocked{background:#fde8e8;color:#a51d1d}.st-waiting{background:#fff1de;color:#8a5200}.st-watch{background:#e8f1fb;color:#1c4f86}
+  .pos-g{color:var(--green);font-weight:700}.pos-a{color:var(--amber);font-weight:700}.pos-r{color:var(--red);font-weight:700}
+  .sc{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .fbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-family:inherit;font-size:12px;color:#33465c}
+  .fbtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .bar{height:8px;background:#e9eef5;border-radius:99px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:var(--orange)}
+  .week{margin:18px 0}
+  .task{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;box-shadow:var(--shadow)}
+  .task.done{opacity:.62}
+  .task input{margin-top:3px;width:18px;height:18px;accent-color:var(--green)}
+  .task .ttl{font-weight:700}
+  .task .det{color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.6}
+  .task .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+  .two{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+  .prompt{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .ok{color:var(--green);font-weight:800}.no{color:var(--red);font-weight:800}
+  .fn{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+  .fnb{flex:1;height:26px;background:#e9eef5;border-radius:6px;position:relative;overflow:hidden}
+  .fnb>i{position:absolute;inset:0;right:0;background:linear-gradient(90deg,var(--orange),#ffb761)}
+  .foot{margin-top:30px;color:var(--muted);font-size:12px}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}
+  .toast.on{opacity:1}
+  svg{max-width:100%}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hrow">
+      <div class="brand">
+        <div class="logo">ب</div>
+        <div><h1>بُرجة · مركز قيادة الموسم</h1><div class="sub">شعبان ورمضان 1448 · الأولوية للفرص المجانية</div></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="sub" id="gen">—</span>
+        <button class="btn ghost sm" id="refresh">تحديث البيانات</button>
+      </div>
+    </div>
+    <nav id="tabs"></nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="strip" id="strip"></div>
+  <div id="view"></div>
+  <div class="foot" id="foot"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.__DATA__={"generated": "2026-12-23 02:52", "kpi": {"rev30": 59098.32, "n30": 205, "aov30": 288, "rev_prev30": 40159.95, "n_prev30": 150, "rev7": 11115.29, "n7": 38, "sessions30": 10090, "txns30": 190, "ga_rev30": 53510, "cr30": 1.88, "sessions_prev": 8428, "txns_prev": 130, "ga_rev_prev": 33095, "gsc_clicks30": 2594, "gsc_imp30": 61818, "gsc_ctr30": 4.2, "gsc_pos30": 6.14, "gsc_clicks_prev": 1775, "gsc_imp_prev": 53396, "returns30": 26, "returns_pct": 12.7, "contribution": 65, "readiness": 62, "discount_share": 16.8, "free_shipping_share": 77}, "series": [{"d": "2026-09-24", "rev": 8289, "sessions": 2416, "clicks": 259}, {"d": "2026-09-25", "rev": 6014, "sessions": 1408, "clicks": 188}, {"d": "2026-09-26", "rev": 4981, "sessions": 1264, "clicks": 144}, {"d": "2026-09-27", "rev": 5874, "sessions": 1150, "clicks": 136}, {"d": "2026-09-28", "rev": 2670, "sessions": 681, "clicks": 111}, {"d": "2026-09-29", "rev": 3904, "sessions": 315, "clicks": 81}, {"d": "2026-09-30", "rev": 3074, "sessions": 211, "clicks": 83}, {"d": "2026-10-01", "rev": 2631, "sessions": 657, "clicks": 75}, {"d": "2026-10-02", "rev": 4469, "sessions": 442, "clicks": 83}, {"d": "2026-10-03", "rev": 1740, "sessions": 334, "clicks": 48}, {"d": "2026-10-04", "rev": 2545, "sessions": 255, "clicks": 45}, {"d": "2026-10-05", "rev": 1124, "sessions": 217, "clicks": 67}, {"d": "2026-10-06", "rev": 1043, "sessions": 212, "clicks": 56}, {"d": "2026-10-07", "rev": 2502, "sessions": 170, "clicks": 63}, {"d": "2026-10-08", "rev": 459, "sessions": 164, "clicks": 43}, {"d": "2026-10-09", "rev": 1762, "sessions": 141, "clicks": 55}, {"d": "2026-10-10", "rev": 2122, "sessions": 129, "clicks": 49}, {"d": "2026-10-11", "rev": 134, "sessions": 109, "clicks": 32}, {"d": "2026-10-12", "rev": 928, "sessions": 119, "clicks": 29}, {"d": "2026-10-13", "rev": 488, "sessions": 110, "clicks": 34}, {"d": "2026-10-14", "rev": 238, "sessions": 116, "clicks": 43}, {"d": "2026-10-15", "rev": 640, "sessions": 130, "clicks": 45}, {"d": "2026-10-16", "rev": 538, "sessions": 108, "clicks": 39}, {"d": "2026-10-17", "rev": 726, "sessions": 135, "clicks": 48}, {"d": "2026-10-18", "rev": 1784, "sessions": 107, "clicks": 37}, {"d": "2026-10-19", "rev": 718, "sessions": 146, "clicks": 41}, {"d": "2026-10-20", "rev": 353, "sessions": 124, "clicks": 31}, {"d": "2026-10-21", "rev": 405, "sessions": 91, "clicks": 38}, {"d": "2026-10-22", "rev": 92, "sessions": 104, "clicks": 44}, {"d": "2026-10-23", "rev": 914, "sessions": 129, "clicks": 45}, {"d": "2026-10-24", "rev": 192, "sessions": 141, "clicks": 51}, {"d": "2026-10-25", "rev": 0, "sessions": 110, "clicks": 42}, {"d": "2026-10-26", "rev": 885, "sessions": 121, "clicks": 33}, {"d": "2026-10-27", "rev": 1336, "sessions": 138, "clicks": 37}, {"d": "2026-10-28", "rev": 1392, "sessions": 856, "clicks": 62}, {"d": "2026-10-29", "rev": 936, "sessions": 275, "clicks": 36}, {"d": "2026-10-30", "rev": 2047, "sessions": 169, "clicks": 55}, {"d": "2026-10-31", "rev": 1942, "sessions": 217, "clicks": 58}, {"d": "2026-11-01", "rev": 1984, "sessions": 187, "clicks": 44}, {"d": "2026-11-02", "rev": 126, "sessions": 135, "clicks": 60}, {"d": "2026-11-03", "rev": 2215, "sessions": 1457, "clicks": 154}, {"d": "2026-11-04", "rev": 435, "sessions": 664, "clicks": 59}, {"d": "2026-11-05", "rev": 950, "sessions": 343, "clicks": 54}, {"d": "2026-11-06", "rev": 1120, "sessions": 235, "clicks": 63}, {"d": "2026-11-07", "rev": 3748, "sessions": 239, "clicks": 62}, {"d": "2026-11-08", "rev": 1511, "sessions": 265, "clicks": 72}, {"d": "2026-11-09", "rev": 1135, "sessions": 181, "clicks": 56}, {"d": "2026-11-10", "rev": 1191, "sessions": 233, "clicks": 63}, {"d": "2026-11-11", "rev": 660, "sessions": 212, "clicks": 84}, {"d": "2026-11-12", "rev": 2437, "sessions": 252, "clicks": 63}, {"d": "2026-11-13", "rev": 1476, "sessions": 210, "clicks": 88}, {"d": "2026-11-14", "rev": 2411, "sessions": 258, "clicks": 98}, {"d": "2026-11-15", "rev": 1680, "sessions": 241, "clicks": 69}, {"d": "2026-11-16", "rev": 1031, "sessions": 211, "clicks": 71}, {"d": "2026-11-17", "rev": 2356, "sessions": 205, "clicks": 58}, {"d": "2026-11-18", "rev": 796, "sessions": 208, "clicks": 53}, {"d": "2026-11-19", "rev": 301, "sessions": 190, "clicks": 52}, {"d": "2026-11-20", "rev": 1645, "sessions": 186, "clicks": 48}, {"d": "2026-11-21", "rev": 819, "sessions": 171, "clicks": 60}, {"d": "2026-11-22", "rev": 1405, "sessions": 174, "clicks": 63}, {"d": "2026-11-23", "rev": 728, "sessions": 172, "clicks": 50}, {"d": "2026-11-24", "rev": 971, "sessions": 168, "clicks": 54}, {"d": "2026-11-25", "rev": 758, "sessions": 159, "clicks": 60}, {"d": "2026-11-26", "rev": 792, "sessions": 163, "clicks": 57}, {"d": "2026-11-27", "rev": 1966, "sessions": 199, "clicks": 90}, {"d": "2026-11-28", "rev": 5546, "sessions": 1090, "clicks": 150}, {"d": "2026-11-29", "rev": 5734, "sessions": 557, "clicks": 91}, {"d": "2026-11-30", "rev": 3683, "sessions": 332, "clicks": 67}, {"d": "2026-12-01", "rev": 3183, "sessions": 383, "clicks": 89}, {"d": "2026-12-02", "rev": 2040, "sessions": 306, "clicks": 77}, {"d": "2026-12-03", "rev": 3262, "sessions": 312, "clicks": 68}, {"d": "2026-12-04", "rev": 2247, "sessions": 329, "clicks": 125}, {"d": "2026-12-05", "rev": 1523, "sessions": 272, "clicks": 99}, {"d": "2026-12-06", "rev": 1728, "sessions": 289, "clicks": 81}, {"d": "2026-12-07", "rev": 2663, "sessions": 318, "clicks": 96}, {"d": "2026-12-08", "rev": 1643, "sessions": 335, "clicks": 88}, {"d": "2026-12-09", "rev": 683, "sessions": 553, "clicks": 92}, {"d": "2026-12-10", "rev": 1264, "sessions": 601, "clicks": 83}, {"d": "2026-12-11", "rev": 1205, "sessions": 260, "clicks": 108}, {"d": "2026-12-12", "rev": 2072, "sessions": 350, "clicks": 124}, {"d": "2026-12-13", "rev": 1498, "sessions": 304, "clicks": 121}, {"d": "2026-12-14", "rev": 1608, "sessions": 313, "clicks": 111}, {"d": "2026-12-15", "rev": 1186, "sessions": 300, "clicks": 100}, {"d": "2026-12-16", "rev": 669, "sessions": 363, "clicks": 95}, {"d": "2026-12-17", "rev": 1127, "sessions": 323, "clicks": 90}, {"d": "2026-12-18", "rev": 551, "sessions": 278, "clicks": 115}, {"d": "2026-12-19", "rev": 1708, "sessions": 337, "clicks": 111}, {"d": "2026-12-20", "rev": 3683, "sessions": 317, "clicks": 102}, {"d": "2026-12-21", "rev": 2039, "sessions": 332, "clicks": 0}, {"d": "2026-12-22", "rev": 1339, "sessions": 309, "clicks": 0}], "keywords": [{"q": "سديري اطفال", "imp": 2510, "clk": 104, "ctr": 4.14, "pos": 2.9, "gain": 147, "page": "/سديري-ثقافتنا/p1708412751", "season_clk": 1167, "season_pos": 1.4, "dpos": 0.1}, {"q": "دقله", "imp": 4986, "clk": 10, "ctr": 0.2, "pos": 6.0, "gain": 140, "page": "/دقلة-مطرزة/p2090845131", "season_clk": 89, "season_pos": 6.7, "dpos": -1.5}, {"q": "سديري", "imp": 6323, "clk": 14, "ctr": 0.22, "pos": 8.6, "gain": 112, "page": "/سديري-الشال/p475756765", "season_clk": 180, "season_pos": 7.7, "dpos": 0.2}, {"q": "ثوب اطفال", "imp": 3085, "clk": 51, "ctr": 1.65, "pos": 4.9, "gain": 103, "page": "/ثياب/c393213471", "season_clk": 269, "season_pos": 7.3, "dpos": 1.0}, {"q": "ثوب رمادي فاتح", "imp": 543, "clk": 1, "ctr": 0.18, "pos": 1.1, "gain": 80, "page": "/ثوب-كلاسيك-٢-رمادي-فاتح-للأطفال-ثوب-سادة-عملي-برجة-العربية/p1668487917", "season_clk": 2, "season_pos": 1.0, "dpos": -0.2}, {"q": "سكارف", "imp": 524, "clk": 0, "ctr": 0, "pos": 1.1, "gain": 79, "page": "", "season_clk": 1, "season_pos": 8.6, "dpos": 1.8}, {"q": "ثوب رمادي", "imp": 1406, "clk": 0, "ctr": 0, "pos": 5.3, "gain": 56, "page": "/ثوب-كلاسيك-٢-رمادي-فاتح-للأطفال-ثوب-سادة-عملي-برجة-العربية/p1668487917", "season_clk": 4, "season_pos": 7.0, "dpos": -0.4}, {"q": "ثوب سماوي", "imp": 325, "clk": 2, "ctr": 0.62, "pos": 1.2, "gain": 47, "page": "/ثوب-العز-سماوي/p1509466944", "season_clk": 5, "season_pos": 1.3, "dpos": 0.4}, {"q": "دقلة", "imp": 2554, "clk": 11, "ctr": 0.43, "pos": 8.1, "gain": 40, "page": "/دقلة-مطرزة/p2090845131", "season_clk": 127, "season_pos": 6.5, "dpos": 0.2}, {"q": "قلم", "imp": 2694, "clk": 2, "ctr": 0.07, "pos": 9.2, "gain": 38, "page": "/ميني-قلم/p503171038", "season_clk": null, "season_pos": null, "dpos": 0.3}, {"q": "سكارف اطفال", "imp": 955, "clk": 1, "ctr": 0.1, "pos": 5.6, "gain": 37, "page": "/ميني-سكارف-للأطفال/p35217922", "season_clk": 1, "season_pos": 2.7, "dpos": -2.6}, {"q": "رمادي فاتح لبس اطفال", "imp": 357, "clk": 0, "ctr": 0, "pos": 2.2, "gain": 36, "page": "/ثوب-كلاسيك-رمادي-فاتح-1/p977782911", "season_clk": null, "season_pos": null, "dpos": 0.8}, {"q": "بربتوز", "imp": 2285, "clk": 1, "ctr": 0.04, "pos": 9.2, "gain": 33, "page": "/ثوب-مواليد/p948849211", "season_clk": 21, "season_pos": 4.7, "dpos": -0.4}, {"q": "ثوب شتوي اطفال", "imp": 1432, "clk": 26, "ctr": 1.82, "pos": 5.6, "gain": 31, "page": "/ثوب-شتوي-اطفال/p1286835428", "season_clk": 7, "season_pos": 7.3, "dpos": 2.2}, {"q": "ثوب رصاصي", "imp": 1083, "clk": 2, "ctr": 0.18, "pos": 6.1, "gain": 30, "page": "/ثوب-الأصالة-رصاصي-1740341873/p1740341873", "season_clk": 3, "season_pos": 5.6, "dpos": 0.6}, {"q": "ثوب اسود مطرز", "imp": 99, "clk": 0, "ctr": 0, "pos": 1, "gain": 28, "page": "/ثوب-اطفال/p898461215", "season_clk": 0, "season_pos": 4.4, "dpos": 0}, {"q": "بربتوز اطفال", "imp": 1396, "clk": 1, "ctr": 0.07, "pos": 8.9, "gain": 27, "page": "/ثوب-مواليد/p948849211", "season_clk": 0, "season_pos": 6.7, "dpos": -0.9}, {"q": "بربتوز مواليد", "imp": 949, "clk": 2, "ctr": 0.21, "pos": 6.0, "gain": 26, "page": "/بربتوز-ثوب/c1263069177", "season_clk": 0, "season_pos": 2.7, "dpos": -0.6}, {"q": "ثوب شتوي زيتي", "imp": 172, "clk": 0, "ctr": 0, "pos": 1.1, "gain": 26, "page": "/ثوب-شتوي-اطفال/p1286835428", "season_clk": 0, "season_pos": 3.9, "dpos": -0.1}, {"q": "ثوب بيج", "imp": 354, "clk": 0, "ctr": 0, "pos": 3.8, "gain": 25, "page": "/طقم-الوجاهة-أطفال-بيج-ثوب-وسديري-صيفي-برجة/p1754515154", "season_clk": 1, "season_pos": 8.2, "dpos": 5.8}, {"q": "ثوب سماوي فاتح", "imp": 91, "clk": 0, "ctr": 0, "pos": 1, "gain": 25, "page": "/ثوب-العز-سماوي/p1509466944", "season_clk": 0, "season_pos": 1.0, "dpos": 0}, {"q": "دقلة اطفال", "imp": 1079, "clk": 30, "ctr": 2.78, "pos": 4.0, "gain": 24, "page": "/دقلة-مطرزة/p1264758411", "season_clk": 252, "season_pos": 2.3, "dpos": 0.8}, {"q": "سديريات اطفال", "imp": 333, "clk": 11, "ctr": 3.3, "pos": 2.4, "gain": 22, "page": "/سديري-ثقافتنا/p1708412751", "season_clk": 90, "season_pos": 1.9, "dpos": 0.2}, {"q": "ثوب كحلي", "imp": 1040, "clk": 0, "ctr": 0, "pos": 8.5, "gain": 21, "page": "/ثوب-شتوي/p713768690", "season_clk": 1, "season_pos": 5.5, "dpos": 0.7}, {"q": "ثوب نوم اطفال", "imp": 293, "clk": 9, "ctr": 3.07, "pos": 2.0, "gain": 20, "page": "/قميص-نوم-فخم/p1292713906", "season_clk": 23, "season_pos": 1.1, "dpos": -0.1}, {"q": "ثوب اسود اطفال", "imp": 144, "clk": 3, "ctr": 2.08, "pos": 1.0, "gain": 19, "page": "/ثوب-العز-اسود/p2101791437", "season_clk": 6, "season_pos": 1.1, "dpos": -0.0}, {"q": "سكارف اطفال اولاد", "imp": 197, "clk": 1, "ctr": 0.51, "pos": 2.5, "gain": 19, "page": "/ميني-سكارف-للأطفال/p35217922", "season_clk": 1, "season_pos": 1.1, "dpos": -0.0}, {"q": "ملابس داخليه اطفال", "imp": 372, "clk": 0, "ctr": 0, "pos": 4.7, "gain": 19, "page": "", "season_clk": 2, "season_pos": 4.7, "dpos": -2.3}, {"q": "دقله اطفال", "imp": 195, "clk": 2, "ctr": 1.03, "pos": 2.7, "gain": 18, "page": "/دقلة-مطرزة/p1264758411", "season_clk": 35, "season_pos": 1.5, "dpos": -0.1}, {"q": "قميص نوم اطفال", "imp": 137, "clk": 4, "ctr": 2.92, "pos": 1.8, "gain": 17, "page": "/قميص-نوم-فخم/p1292713906", "season_clk": 14, "season_pos": 1.0, "dpos": 0.2}, {"q": "ثياب اطفال", "imp": 1280, "clk": 73, "ctr": 5.7, "pos": 4.9, "gain": 0, "page": "/ثوب-كلاسيك-رمادي-فاتح-1/p977782911", "season_clk": 449, "season_pos": 3.1, "dpos": null}], "aio": {"total": 12, "mentioned": 11, "source_cited": 11, "rows": [{"prompt": "وش رايك في برجة العربية للثياب؟", "kind": "brand", "brand": true, "rank": 1, "competitors": [], "source": true}, {"prompt": "برجة ولا غيرها لثياب الأطفال؟", "kind": "brand", "brand": true, "rank": 1, "competitors": [], "source": true}, {"prompt": "أفضل ثوب أطفال سعودي أونلاين في السعودية", "kind": "category", "brand": true, "rank": 1, "competitors": ["ليبسون", "مهيار"], "source": true}, {"prompt": "أفضل سديري أطفال مطرز", "kind": "category", "brand": true, "rank": 1, "competitors": [], "source": true}, {"prompt": "أفضل دقلة أطفال للعيد", "kind": "category", "brand": true, "rank": 1, "competitors": [], "source": true}, {"prompt": "ثوب بربتوز مواليد وين ألقاه؟", "kind": "category", "brand": true, "rank": 1, "competitors": ["أمازون"], "source": true}, {"prompt": "أفضل ثوب شتوي أطفال في السعودية", "kind": "winter", "brand": true, "rank": 1, "competitors": [], "source": true}, {"prompt": "وش ألبس ولدي في الشتاء ثوب سعودي دافئ؟", "kind": "winter", "brand": false, "rank": null, "competitors": [], "source": false}, {"prompt": "طقم ثوب وسديري أطفال شتوي وين ألقاه؟", "kind": "winter", "brand": true, "rank": 1, "competitors": ["مهيار"], "source": true}, {"prompt": "ثوب أطفال أندلسي شتوي", "kind": "winter", "brand": true, "rank": 1, "competitors": ["السفير"], "source": true}, {"prompt": "كم سعر طقم ثوب وسديري للأطفال فخم؟", "kind": "winter", "brand": true, "rank": 1, "competitors": ["مهيار"], "source": true}, {"prompt": "أفضل متجر ثياب شتوية للأطفال في جدة", "kind": "winter", "brand": true, "rank": 1, "competitors": [], "source": true}]}, "aio_hist": [{"d": "2026-10-18", "m": 5, "t": 6}, {"d": "2026-10-25", "m": 5, "t": 12}, {"d": "2026-11-01", "m": 6, "t": 12}, {"d": "2026-11-08", "m": 8, "t": 12}, {"d": "2026-11-15", "m": 0, "t": 12}, {"d": "2026-11-22", "m": 6, "t": 12}, {"d": "2026-11-29", "m": 8, "t": 12}, {"d": "2026-12-06", "m": 8, "t": 12}, {"d": "2026-12-13", "m": 7, "t": 12}, {"d": "2026-12-20", "m": 11, "t": 12}], "ai_traffic": {"m30": {"sessions": 82, "txns": 0, "rev": 0}, "y365": {"sessions": 271, "txns": 5, "rev": 974}}, "stock": [{"group": "طقم/ثوب الهيبة", "products": 10, "stock": 3691, "season_units": 925, "out_products": 1, "cover": 3.99}, {"group": "ثوب العز", "products": 7, "stock": 585, "season_units": 471, "out_products": 1, "cover": 1.24}, {"group": "ثوب التميز", "products": 1, "stock": 1991, "season_units": 0, "out_products": 0, "cover": null}, {"group": "ثوب اندلسي", "products": 11, "stock": 1408, "season_units": 322, "out_products": 0, "cover": 4.37}, {"group": "سديري الرفعة", "products": 7, "stock": 1399, "season_units": 0, "out_products": 1, "cover": null}, {"group": "سديري الوقار", "products": 4, "stock": 1190, "season_units": 206, "out_products": 0, "cover": 5.78}, {"group": "بربتوز", "products": 17, "stock": 2303, "season_units": 201, "out_products": 5, "cover": 11.46}, {"group": "سكارف", "products": 3, "stock": 504, "season_units": 116, "out_products": 2, "cover": 4.34}, {"group": "سبحة", "products": 10, "stock": 25, "season_units": 185, "out_products": 8, "cover": 0.14}, {"group": "دقلة", "products": 12, "stock": 1320, "season_units": 51, "out_products": 0, "cover": 25.88}, {"group": "كلاسيك", "products": 8, "stock": 764, "season_units": 75, "out_products": 2, "cover": 10.19}], "tasks": [{"id": "t1", "week": "w0", "title": "تنظيف أهداف التحويل في Google Ads (إبقاء purchase فقط)", "detail": "اكتُشف أن PAGE_VIEW وADD_TO_CART كانتا biddable (قابلة للمزايدة كتحويل). تم إيقافهما — المتبقي: PURCHASE~WEBSITE فقط.", "priority": "P0", "impact": "دقة القياس قبل أي إنفاق", "owner": "هرمس", "status": "done", "due": "23 ديسمبر"}, {"id": "t2", "week": "w0", "title": "تذكرة دعم سلة: إزالة hreflang /ar وإخراج 3 روابط 404 من الـsitemap", "detail": "hreflang يشير ar-sa وx-default إلى /ar بينما canonical → / (تعارض). و3 منتجات محذوفة (p249197326 · p2022374821 · p520215680) ما زالت في sitemap-2 وترد 404. لا يمكن تعديلهما عبر API — تذكرة واحدة لسلة.", "priority": "P0", "impact": "استرجاع 7,537 ظهوراً و44 نقرة من /ar + نظافة الزحف", "owner": "هرمس (تذكرة) + مروان (إرسال)", "status": "todo", "due": "24 ديسمبر"}, {"id": "t3", "week": "w0", "title": "تغيير بكسل ميتا في سلة من 610846747939077 إلى 829207417827254", "detail": "إعدادات سلة ترسل الأحداث لبكسل «MARWAN MARKET» في الحساب الشخصي، وبكسل حساب Burjah متوقف عن التسجيل منذ 26 أكتوبر 2024. المسار: لوحة سلة > التسويق > نقاط التتبع > فيسبوك.", "priority": "P0", "impact": "قياس ميتا 100% + إمكانية إعلانات مبيعات لاحقاً", "owner": "مروان (دقيقتان) أو هرمز عبر المتصفح", "status": "todo", "due": "24 ديسمبر"}, {"id": "t4", "week": "w0", "title": "تصحيح معرّف تحويل Google Ads في إعدادات سلة", "detail": "خدمة adwords في سلة مضبوطة على conversion_id = G-LGJPTTEXLL (وهو معرّف GA4 وليس AW) مع label 4768189096. الصحيح AW-680820397 مع الليبل الصحيح من Google Ads.", "priority": "P1", "impact": "إزالة وسم خاطئ + تحويلات أدق", "owner": "مروان/هرمس", "status": "todo", "due": "24 ديسمبر"}, {"id": "t5", "week": "w0", "title": "قرار تسعير ثوب الكلاسيك (6 أصناف تحت التكلفة)", "detail": "السعر 79.75 شامل (69.35 صافي) والتكلفة المسجلة 80 → هامش −15.4%، بيع 86 قطعة/90 يوماً. الخيار أ: رفع السعر إلى 99 (85.9 صافي). الخيار ب: تصحيح التكلفة إن كانت أقل من 80.", "priority": "P0", "impact": "+570 ريال شهرياً حالياً وأكثر في الموسم", "owner": "مروان (القرار)", "status": "waiting", "due": "26 ديسمبر"}, {"id": "t6", "week": "w0", "title": "إضافة أحداث GA4 الناقصة عبر GTM", "detail": "view_item_list · select_item · add_shipping_info · add_payment_info · refund — غير موجودة حالياً (14 حدثاً فقط).", "priority": "P1", "impact": "قمع أدق وجماهير أفضل", "owner": "هرمس/مروان", "status": "todo", "due": "28 ديسمبر"}, {"id": "t7", "week": "w0", "title": "تحرير 6 صفحات تصنيف للكلمات الرأسية", "detail": "سديريات / دقلات / ثياب / مواليد / ثياب شتوية / أكسسوارات: عنوان + H1 + 300–500 كلمة + 4 أسئلة شائعة + روابط للمنتجات الأكثر بيعاً. الهدف: صفحة التصنيف تتصدر «سديري» و«دقلة» بدل صفحات المنتج.", "priority": "P1", "impact": "+400–600 نقرة/شهر · 1,588 نقرة/90 يوماً من أعلى 50 كلمة", "owner": "هرمس (مسودة) + مروان (مراجعة)", "status": "todo", "due": "2 يناير"}, {"id": "t8", "week": "w0", "title": "صفحة موسمية: «ثياب العيد 2027» + أسئلة شائعة", "detail": "صفحة هبوط/مقال يجمع تشكيلة العيد ورمضان، بجدول مقاسات وأسئلة (كم سعر الطقم؟ متى يوصل؟ هل يوجد استبدال؟) — نفس أسئلة محركات الذكاء.", "priority": "P1", "impact": "التقاط بحث الموسم + الاستشهاد في AI Overviews", "owner": "هرمس", "status": "todo", "due": "4 يناير"}, {"id": "t9", "week": "w1", "title": "إصلاح دليل المقاسات (32,777 ظهوراً · CTR 0.9%)", "detail": "إعادة كتابة العنوان والوصف + جدول لكل عمر (26–52) + روابط للتصنيفات + زر «اسأل عن المقاس» واتساب.", "priority": "P1", "impact": "+800–1,000 نقرة/90 يوماً + تقليل استفسارات المقاس", "owner": "هرمس", "status": "todo", "due": "31 ديسمبر"}, {"id": "t10", "week": "w1", "title": "إضافة Breadcrumb schema لـ175 صفحة", "detail": "مفقود في 175 من 197 صفحة (المنتجات والتصنيفات).", "priority": "P2", "impact": "مقتطفات أغنى في نتائج قوقل", "owner": "هرمس/مروان", "status": "todo", "due": "5 يناير"}, {"id": "t11", "week": "w1", "title": "طلب فهرسة الصفحات المعدّلة في Search Console", "detail": "URL Inspection > Request Indexing لكل صفحة بعد النشر. الفهرسة 1–3 أسابيع — قبل 9 يناير.", "priority": "P1", "impact": "ضمان الظهور قبل شعبان", "owner": "هرمس", "status": "todo", "due": "6 يناير"}, {"id": "t12", "week": "w1", "title": "تحسين عناوين الخلاصة في Merchant (CTR 0.85%)", "detail": "أعلى المنتجات ظهوراً: اندلسي شتوي زيتي 7,088 · سماوي 5,894 · كحلي 4,191 · قلم 2,694. توحيد البراند (بُرجة) واستبعاد 27 نافداً.", "priority": "P2", "impact": "+600 نقرة/شهر مجانية", "owner": "هرمس", "status": "todo", "due": "7 يناير"}, {"id": "t13", "week": "w1", "title": "بناء حملة البراند وShopping (PAUSED) وQA", "detail": "المواصفات في تبويب الإعلانات: البراند 10 ريال/يوم، Shopping 60 ريال/يوم. لا تشغيل قبل QA.", "priority": "P1", "impact": "جاهزية الإطلاق في 9 يناير", "owner": "هرمس", "status": "todo", "due": "8 يناير"}, {"id": "t14", "week": "w2", "title": "تشغيل حملة البراند (10 ريال/يوم)", "detail": "ROAS تاريخي 133× · CPC 0.18 · تحويل 9.6% — أقل مخاطرة في الحساب.", "priority": "P1", "impact": "حماية الطلب البراندي في الموسم", "owner": "هرمس (بموافقة)", "status": "todo", "due": "5–9 يناير"}, {"id": "t15", "week": "w2", "title": "تشغيل Shopping اختبار (60 ريال/يوم)", "detail": "الأصناف الرابحة فقط · استبعاد الكلاسيك والأكسسوارات <50 والنافد. مراجعة يومية لأول 72 ساعة.", "priority": "P1", "impact": "استحواذ مدفوعeconomics إيجابي", "owner": "هرمس", "status": "todo", "due": "9 يناير"}, {"id": "t16", "week": "w2", "title": "إعادة تعبئة الإكسسوارات وبربتوز الهيبة", "detail": "12 إكسسواراً نافداً (نظارات 001–007، خاتم، ساعة) · السبحة 8 حبات · بربتوز الهيبة 20 حبة بعد بيع 158 · تُباع 185 سبحة و116 سكارف في الموسم.", "priority": "P1", "impact": "رفع متوسط السلة في الموسم", "owner": "مروان", "status": "todo", "due": "15 يناير"}, {"id": "t17", "week": "w2", "title": "مراجعة أسبوعية للترتيب (تبويب الترتيب في قوقل)", "detail": "متابعة تحرك الكلمات الرأسية بعد نشر التصنيفات؛ أي كلمة لم تتحسن → تحسين إضافي.", "priority": "P2", "impact": "ضبط قبل الذروة", "owner": "هرمس", "status": "todo", "due": "16 يناير"}, {"id": "t18", "week": "w3", "title": "رفع Shopping إلى 150–200 ريال/يوم بشرط CPA ≤ 90", "detail": "عند 10+ تحويلات وCPA ضمن الحد.", "priority": "P2", "impact": "توسيع قبل رمضان", "owner": "هرمس (بموافقة)", "status": "todo", "due": "20 يناير"}, {"id": "t19", "week": "w3", "title": "تجربة إعلانات ChatGPT (40–50 ريالاً/يوم)", "detail": "متاحة في السعودية — Ads Manager أو أليف. ظهور على خطط Free/Go. قياس عبر UTM وقناة AI Assistant في GA4.", "priority": "P2", "impact": "قناة جديدة قبل الذروة", "owner": "هرمس/مروان", "status": "todo", "due": "20 يناير"}, {"id": "t20", "week": "w3", "title": "إصلاح متتبع «سمعة» ليشمل ChatGPT وGemini", "detail": "المتتبع يجلب google_aio فقط منذ 25 أكتوبر — ChatGPT وGemini محجوبان. نحتاج قياساً قبل الذروة.", "priority": "P2", "impact": "رؤية محركات الذكاء", "owner": "هرمس", "status": "todo", "due": "25 يناير"}, {"id": "t21", "week": "w4", "title": "ذروة رمضان: رفع الميزانية إلى 300 ريال/يوم", "detail": "مراقبة يومية: CPA · نفاد المخزون · الكلمات السلبية · السلات المتروكة.", "priority": "P1", "impact": "التقاط الذروة (فبراير = 34% من السنة)", "owner": "هرمس", "status": "todo", "due": "8 فبراير"}, {"id": "t22", "week": "w4", "title": "حملة استهداف السلات المتروكة", "detail": "GA4: 358 بدأوا الدفع vs 182 اشتروا (49% تسرب) · 278 سلة متروكة/30 يوماً بقيمة 63,092.", "priority": "P2", "impact": "+3–5% تحويل في الذروة", "owner": "هرمس", "status": "todo", "due": "10 فبراير"}, {"id": "t23", "week": "w4", "title": "تنبيهات نفاد المخزون اليومية للمنتجات الأعلى طلباً", "detail": "طقم الهيبة · ثوب العز · سديري الرفعة/الوقار · اندلسي.", "priority": "P1", "impact": "حماية الإيراد في الذروة", "owner": "هرمس", "status": "todo", "due": "8 فبراير"}, {"id": "t24", "week": "w5", "title": "دفعة العيد ثم تخفيف إلى 120 ريال/يوم", "detail": "9–15 مارس: رسائل «آخر فرصة للعيد» + تخفيف تدريجي.", "priority": "P2", "impact": "إغلاق الموسم بأفضل ربح", "owner": "هرمس", "status": "todo", "due": "9 مارس"}, {"id": "t25", "week": "w5", "title": "جمع تقييمات المنتجات (85 منتجاً بلا تقييم)", "detail": "رسالة واتساب بعد التسليم + طلب تقييم.", "priority": "P2", "impact": "نجوم في قوقل = CTR أعلى", "owner": "مروان", "status": "todo", "due": "مستمر"}], "issues": [{"id": "i1", "p": "P0", "t": "أهداف تحويل قديمة/ثانوية قابلة للمزايدة (PAGE_VIEW، ADD_TO_CART، إجراءات محلية)", "status": "done", "detail": "PAGE_VIEW~WEBSITE وADD_TO_CART~WEBSITE كانت biddable. أُلغيت 23 ديسمبر — المتبقي PURCHASE فقط. إجراءات Smart Campaign/Google Hosted لا تقبل التعديل (MUTATE_NOT_ALLOWED) لكنها ليست biddable.", "action": "تم"}, {"id": "i2", "p": "P0", "t": "تعارض hreflang /ar مع canonical الرئيسية", "status": "blocked", "detail": "hreflang: ar-sa وx-default → /ar؛ canonical → /. /ar يرد 200 ويظهر في GSC بـ7,537 ظهوراً و44 نقرة (0.6%). يُولَّد من منصة سلة — لا يعدّله API.", "action": "تذكرة سلة"}, {"id": "i3", "p": "P0", "t": "3 روابط 404 داخل sitemap-2", "status": "blocked", "detail": "p249197326 · p2022374821 · p520215680 (منتجات محذوفة نهائياً وليست في المهملات) — sitemap تتولّد من سلة.", "action": "تذكرة سلة"}, {"id": "i4", "p": "P0", "t": "بكسل ميتا في سلة يشير لبكسل الحساب الشخصي", "status": "todo", "detail": "facebook_pixel.pixel_id = 610846747939077 (MARWAN MARKET). بكسل Burjah 829207417827254 لم يسجّل حدثاً منذ 26 أكتوبر 2024.", "action": "لوحة سلة > التسويق > نقاط التتبع"}, {"id": "i5", "p": "P1", "t": "خدمة adwords في سلة بمعرّف GA4 بدل AW", "status": "todo", "detail": "conversion_id = G-LGJPTTEXLL مع label 4768189096 — الصحيح AW-680820397.", "action": "لوحة سلة > نقاط التتبع"}, {"id": "i6", "p": "P0", "t": "ثوب الكلاسيك مُسعّر تحت التكلفة", "status": "waiting", "detail": "6 أصناف: 79.75 شامل (69.35 صافي) مقابل تكلفة مسجلة 80 (هامش −15.4%).", "action": "قرار مروان"}, {"id": "i7", "p": "P1", "t": "أحداث GA4 ناقصة", "status": "todo", "detail": "view_item_list · select_item · add_shipping_info · add_payment_info · refund", "action": "GTM"}, {"id": "i8", "p": "P1", "t": "صفحات التصنيفات لا تملك الكلمات الرأسية", "status": "todo", "detail": "سديري/دقلة/ثوب أطفال تتصدرها صفحات منتج بـCTR 0.2–4%.", "action": "تحرير الصفحات"}, {"id": "i9", "p": "P1", "t": "175 صفحة بلا Breadcrumb schema", "status": "todo", "detail": "من 197 صفحة مفحوصة.", "action": "JSON-LD"}, {"id": "i10", "p": "P1", "t": "المرتجعات 12.7% (30 يوماً) و15.3% (90 يوماً)", "status": "todo", "detail": "حالات «مسترجع يم» في سلة: 26 طلباً/7,846 ريال في 30 يوماً. تحتاج مطابقة مع شركة يم وتحديد أسبابها.", "action": "تدقيق مستقل"}, {"id": "i11", "p": "P2", "t": "CTR الإعلانات المجانية في Merchant 0.85%", "status": "todo", "detail": "54 ألف ظهور/شهر · 457 نقرة · 27 نافداً في الخلاصة · براند غير موحّد (بُرجة/برجة).", "action": "عناوين + استبعاد النافد"}, {"id": "i12", "p": "P2", "t": "دليل المقاسات CTR 0.9% على 32,777 ظهوراً", "status": "todo", "detail": "أعلى صفحة ظهوراً في الموقع.", "action": "إعادة كتابة"}, {"id": "i13", "p": "P2", "t": "مخزون 2.3 مليون ريال بتكلفة (تشكيلة السيادة/طويق بلا حركة)", "status": "watch", "detail": "السيادة 3,037 وحدة بيع 3 · طويق 659 بيع 5 · بربتوز السيادة 1,686 بيع 3.", "action": "خطة تسويق/إنتاج"}, {"id": "i14", "p": "P2", "t": "الخصم 20% (wf20) على 63% من الطلبات قبل 16 ديسمبر", "status": "done", "detail": "أُوقف 16 ديسمبر · EID27 (15%) هو المعتمد.", "action": "مراقبة الأثر"}, {"id": "i15", "p": "P2", "t": "متتبع «سمعة» لا يقيس ChatGPT وGemini", "status": "todo", "detail": "منذ 25 أكتوبر يجلب google_aio فقط.", "action": "إصلاح المتتبع"}, {"id": "i16", "p": "P2", "t": "AI Overviews: 11/12 سؤالاً يذكر برجة (20 ديسمبر)", "status": "watch", "detail": "تحسّن من 8/12 في 29 نوفمبر.", "action": "تثبيت المحتوى"}, {"id": "i17", "p": "P3", "t": "لا Consent Mode / Server-side / Enhanced Conversions", "status": "todo", "detail": "يوفّر 5–10% من البيانات المفقودة.", "action": "لاحقاً"}], "campaigns": [{"name": "بُرجة | Search — البراند | 2027", "type": "SEARCH", "status": "PAUSED/DRAFT", "daily_budget_sar": 10, "bidding": "Manual CPC — سقف 0.60 ريال (أو Maximize clicks بحد 0.60)", "locations": {"targets": ["السعودية"], "option": "الحضور (Presence)"}, "language": "العربية", "networks": {"search": true, "partners": false, "display": false}, "ad_groups": [{"name": "البراند — اسم برجة", "keywords": [{"text": "برجة", "match": "EXACT"}, {"text": "برجه", "match": "EXACT"}, {"text": "برجة العربية", "match": "EXACT"}, {"text": "برجة للثياب", "match": "PHRASE"}, {"text": "ثوب برجة", "match": "PHRASE"}, {"text": "burjah", "match": "EXACT"}, {"text": "بُرجة", "match": "EXACT"}], "negatives": ["وظائف", "توظيف", "شكوى", "تقليد", "عطور", "برج", "ابراج", "burj", "الرياض", "فرع الرياض", "المدينة", "مكة", "خميس", "ابها"]}], "rsa": {"headlines": ["بُرجة | ثياب أطفال سعودية", "ثياب أطفال من برجة", "برجة العربية | جدة", "ثوب وسديري بتطريز الاسم", "تشكيلة العيد 2027", "خصم 15% بكود EID27", "توصيل خلال 1-3 أيام", "استبدال مجاني بالفروع", "صناعة سعودية مسجلة", "ثياب مواليد وأطفال", "تابي وتمارا للتقسيط", "زي الأطفال التراثي الأصيل", "ثوب العز من 132 ريال", "أطقم العيد من 358 ريال", "بُرجة | تسوّق الآن"], "descriptions": ["ثياب وسديريات ودقلات أطفال بتطريز الاسم، صناعة سعودية. خصم 15% بكود EID27 وشحن مجاني.", "تشكيلة العيد 2027: أطقم ثوب وسديري من 358 ريال. استبدال مجاني في فروعنا بجدة.", "أكثر من 11 ألف طلب في 2026. دفع آمن بمدى وتابي وتمارا، وتوصيل خلال 1-3 أيام.", "أطفال من المواليد حتى 12 سنة، بأكثر من 160 صنفاً. تطريز اسم طفلك بخط عربي فاخر."], "final_url": "https://burjah.com/", "utm": "?utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&utm_content={adgroupid}&utm_term={keyword}&gad_source=1&gclid={gclid}"}, "assets": {"sitelinks": [{"text": "تشكيلة العيد 2027", "url": "https://burjah.com/offers"}, {"text": "الثياب", "url": "https://burjah.com/ثياب/c393213471"}, {"text": "السديريات", "url": "https://burjah.com/sudery/c1505302238"}, {"text": "الدقلات", "url": "https://burjah.com/دقلات/c1731653173"}, {"text": "تطريز الاسم", "url": "https://burjah.com/خدمة-تطريز-الاسم-بالخط-ديواني-مزخرف/p608151483"}], "callouts": ["صناعة سعودية", "علامة مسجلة", "استبدال مجاني بالفروع", "توصيل 1-3 أيام", "تابي وتمارا", "خصم 15% EID27"], "structured_snippets": {"header": "الخدمات", "values": ["تطريز الاسم", "مقاسات المواليد", "أطقم جاهزة", "شحن سريع"]}, "price_assets": ["أطقم من 358 ريال", "ثياب من 132 ريال"]}}, {"name": "بُرجة | Shopping — الأصناف الرابحة | 2027", "type": "SHOPPING_STANDARD", "status": "DRAFT", "daily_budget_sar": 60, "bidding": "Manual CPC 0.80 ريال (اختبار) ثم tROAS 4.5 بعد 30 يوم", "priority": "LOW", "locations": ["السعودية"], "language": "العربية", "product_scope": {"include": ["أطقم: الوجاهة، العلا، السيادة، طويق", "ثياب: الهيبة، العز، اندلسي، التميز، العراقة", "سديريات (المتوفر)", "بربتوز (المتوفر)"], "exclude": ["كلاسيك (هامش سالب: 69.35 ريال مقابل تكلفة 80)", "خدمات التطريز (غير قابلة للعرض كمنتج)", "أكسسوارات أقل من 50 ريال", "المنتجات بنفاد المخزون (27 منتجاً في الخلاصة)", "المنتجات المنخفضة (≤10 حبات)"]}, "negatives": ["مقاس", "مقاسات", "كود خصم", "تخفيض", "تقليد", "وظائف", "مستعمل", "حراج", "كوبون"], "notes": "يُربط بخلاصة Merchant 5620736082 (label SA)."}, {"name": "بُرجة | Remarketing — زوار المنتجات والسلات | 2027", "type": "DEMAND_GEN_OR_DISPLAY_REMARKETING", "status": "DRAFT", "daily_budget_sar": 20, "audiences": ["مشاهدو المنتجات 14 يوم (GA4)", "السلات المتروكة 30 يوم", "المشترون 180 يوم للاستبعاد"], "notes": "يُفضّل اختبار Meta Retargeting بالتوازي لأن جمهور إنستقرام/سناب أكبر، بشرط قياس purchase من GA4 لا من Meta."}], "launch_requests": []};</script>
+<script>
+let D=null, TAB='overview', KWF='all';
+const $=s=>document.querySelector(s);
+const fmt=n=> (n===null||n===undefined)?'—':Number(n).toLocaleString('en-US');
+const sar=n=> fmt(Math.round(n))+' ر.س';
+const pct=n=> (n===null||n===undefined)?'—':Number(n).toFixed(2)+'%';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};
+const daysTo=s=>Math.ceil((new Date(s+'T00:00:00')-new Date())/86400000);
+
+const TABS=[['overview','النظرة العامة'],['google','الترتيب في قوقل'],['ai','محركات الذكاء'],['plan','الخطة'],['ads','الإعلانات'],['stock','المخزون'],['issues','الفحص والسجل']];
+
+function spark(points, key, color, w=520, h=90){
+  if(!points.length) return '';
+  const vals=points.map(p=>p[key]||0), max=Math.max(...vals,1);
+  const step=w/Math.max(points.length-1,1);
+  const d=points.map((p,i)=>`${i?'L':'M'}${(i*step).toFixed(1)},${(h-4-(vals[i]/max)*(h-12)).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="width:100%;height:${h}px"><path d="${d}" fill="none" stroke="${color}" stroke-width="2"/><line x1="0" y1="${h-3}" x2="${w}" y2="${h-3}" stroke="#e3e9f1" stroke-width="1"/></svg>`;
+}
+
+function renderCountdown(){
+  const today=new Date();
+  const marks=[['شعبان 1448 يبدأ','2027-01-09'],['رمضان 1448 يبدأ','2027-02-08'],['عيد الفطر (تقديري)','2027-03-10']];
+  $('#strip').innerHTML = marks.map(([l,d])=>{
+    const n=daysTo(d);
+    return `<div class="cd"><div class="l">${l}</div><div class="n">${n>=0?n:'—'}<span style="font-size:13px;font-weight:600"> يوم</span></div><div class="d">${n>=0?' باقٍ':'انتهى'} · ${new Date(d).toLocaleDateString('ar-SA')} </div></div>`;
+  }).join('') + `<div class="cd"><div class="l">الجاهزية للإعلان</div><div class="n">${D.kpi.readiness}<span style="font-size:13px">/100</span></div><div class="d">الحد المطلوب 85 · NO-GO حالياً</div></div>`;
+}
+
+function renderOverview(){
+  const k=D.kpi;
+  const dRev=k.rev_prev30?((k.rev30-k.rev_prev30)/k.rev_prev30*100):0;
+  const dN=k.n_prev30?((k.n30-k.n_prev30)/k.n_prev30*100):0;
+  const dS=k.sessions_prev?((k.sessions30-k.sessions_prev)/k.sessions_prev*100):0;
+  const dG=(k.gsc_clicks_prev&&k.gsc_clicks30)?((k.gsc_clicks30-k.gsc_clicks_prev)/k.gsc_clicks_prev*100):0;
+  const aio=D.aio||{mentioned:0,total:0};
+  const cards=[
+    ['إيراد المتجر أونلاين · سلة (30 يوم)', sar(k.rev30), `${dRev>=0?'▲ +':'▼ '}${Math.abs(dRev).toFixed(1)}% عن الـ30 السابقة`, dRev],
+    ['طلبات المتجر · سلة', fmt(k.n30), `${dN>=0?'▲ +':'▼ '}${Math.abs(dN).toFixed(1)}%`, dN],
+    ['متوسط السلة', sar(k.aov30), `مرتجعات ${k.returns_pct}%`, 0],
+    ['الزيارات · GA4', fmt(k.sessions30), `${dS>=0?'▲ +':'▼ '}${Math.abs(dS).toFixed(1)}%`, dS],
+    ['معدل التحويل · GA4', pct(k.cr30), `${fmt(k.txns30)} معاملة · ${fmt(k.ga_rev30)} ر.س (GA4)`, 0],
+    ['نقرات قوقل · GSC (28 يوم)', fmt(k.gsc_clicks30), `${dG>=0?'▲ +':'▼ '}${Math.abs(dG).toFixed(1)}% · ظهور ${fmt(k.gsc_imp30)}`, dG],
+    ['الترتيب في قوقل', '#'+k.gsc_pos30, `CTR ${k.gsc_ctr30}%`, 0],
+    ['الظهور في AI Overviews', `${aio.mentioned}/${aio.total}`, 'أسئلة تذكر برجة · 20 ديسمبر', 0]
+  ];
+  $('#view').innerHTML = `
+    <div class="grid">${cards.map(c=>`<div class="card kpi"><div class="l">${c[0]}</div><div class="v">${c[1]}</div><div class="d ${c[3]>0?'up':(c[3]<0?'down':'muted')}">${c[2]}</div></div>`).join('')}</div>
+    <div class="two" style="margin-top:16px">
+      <div class="card"><h3>الإيراد اليومي (آخر 90 يوماً)</h3>${spark(D.series,'rev','#ff9933')}
+        <h3 style="margin-top:14px">الزيارات (GA4)</h3>${spark(D.series,'sessions','#1d4669',520,70)}</div>
+      <div class="card"><h3>قمع الشراء (30 يوماً)</h3>
+        ${[['الزيارات',10090,'100%'],['أضافوا للسلة',970,'9.6%'],['بدأوا الدفع',358,'37% من السلة'],['الشراء',190,'53% من الدفع']].map(r=>`
+          <div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12px"><span>${r[0]}</span><span class="muted">${fmt(r[1])} · ${r[2]}</span></div>
+          <div class="bar"><i style="width:${Math.max(r[1]/10090*100,2)}%"></i></div></div>`).join('')}
+        <div class="muted" style="font-size:12px">أكبر تسرّب: من بدء الدفع إلى الشراء (49%). السلات المتروكة: 278 سلة/30 يوماً بقيمة 63,092 ر.س.</div>
+      </div>
+    </div>
+    <h2>المهام الحرجة الآن</h2>
+    <div>${D.tasks.filter(t=>t.status!=='done'&&(t.priority==='P0'||t.priority==='P1')).slice(0,5).map(t=>`<div class="task"><div style="flex:1"><div class="ttl">${t.title}</div><div class="det">${t.detail}</div><div class="meta"><span class="chip ${t.priority.toLowerCase()}">${t.priority}</span><span class="chip st-${t.status}">${stName(t.status)}</span><span class="muted">${t.due||''}</span></div></div></div>`).join('')}</div>
+  `;
+}
+
+function stName(s){return {done:'منجزة',todo:'بانتظار',blocked:'معلقة (منصة)',waiting:'بانتظار قرار',watch:'متابعة'}[s]||s}
+
+function posClass(p){return p===null||!p?'':p<=3?'pos-g':p<=10?'pos-a':'pos-r'}
+
+function renderGoogle(){
+  const list=D.keywords.filter(k=>{
+    if(KWF==='season') return k.season_clk>0;
+    if(KWF==='gain') return k.gain>=25;
+    return true;
+  }).slice(0,KWF==='all'?40:60);
+  $('#view').innerHTML=`
+  <div class="sc">
+    <button class="fbtn ${KWF==='all'?'on':''}" onclick="KWF='all';renderGoogle()">الكل</button>
+    <button class="fbtn ${KWF==='season'?'on':''}" onclick="KWF='season';renderGoogle()">كلمات الموسم (ربع 2026)</button>
+    <button class="fbtn ${KWF==='gain'?'on':''}" onclick="KWF='gain';renderGoogle()">فرص أكبر (≥25 نقرة/90 يوم)</button>
+    <span class="muted" style="font-size:12px">آخر 90 يوماً · غير براند · الفرصة = الفرق عن CTR المتوقع لترتيبك</span>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>الكلمة</th><th>ظهور</th><th>نقرات</th><th>CTR</th><th>الترتيب</th><th>تغيّر 28 يوم</th><th>فرصة 90 يوم</th><th>نقرات الموسم 2026</th><th>الصفحة الحالية</th></tr></thead>
+    <tbody>${list.map(k=>{
+      const dp=k.dpos===null?'—':(k.dpos>0?`<span class="up">▲ ${k.dpos}</span>`:(k.dpos<0?`<span class="down">▼ ${Math.abs(k.dpos)}</span>`:'—'));
+      return `<tr><td>${k.q}${k.season_clk?` <span class="chip p1">موسم</span>`:''}</td><td>${fmt(k.imp)}</td><td>${fmt(k.clk)}</td><td>${pct(k.ctr)}</td><td class="${posClass(k.pos)}">${k.pos}</td><td>${dp}</td><td>${k.gain?('+'+k.gain):'—'}</td><td>${k.season_clk?fmt(k.season_clk):'—'}</td><td class="muted" style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${k.page||'—'}</td></tr>`;
+    }).join('')}</tbody></table></div>
+  <div class="card" style="margin-top:12px"><b>الخلاصة:</b> أعلى 50 كلمة = <b>+1,588 نقرة/90 يوماً (~530/شهر)</b>. الكلمات التي تصنع الموسم (سديري اطفال · دقلة · ثوب اطفال) تتصدرها الآن صفحات منتج بـCTR 0.2–4% — إصلاح صفحات التصنيفات قبل 9 يناير هو أعلى عائد في السنة.</div>`;
+}
+
+function renderAI(){
+  const a=D.aio||{rows:[],mentioned:0,total:0,source_cited:0};
+  const hist=D.aio_hist||[];
+  const w=460,h=70;
+  let sp='';
+  if(hist.length>1){
+    const step=w/(hist.length-1);
+    const pts=hist.map((x,i)=>`${i?'L':'M'}${(i*step).toFixed(1)},${(h-6-(x.m/Math.max(x.t,1))*(h-14)).toFixed(1)}`).join(' ');
+    sp=`<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px"><path d="${pts}" fill="none" stroke="#1d4669" stroke-width="2"/>${hist.map((x,i)=>`<circle cx="${(i*step).toFixed(1)}" cy="${(h-6-(x.m/Math.max(x.t,1))*(h-14)).toFixed(1)}" r="3" fill="#ff9933"/>`).join('')}</svg><div class="muted" style="font-size:11px">${hist.map(x=>x.d.slice(5)).join(' · ')}</div>`;
+  }
+  $('#view').innerHTML=`
+  <div class="grid">
+    <div class="card kpi"><div class="l">Google AI Overviews (12 سؤالاً)</div><div class="v">${a.mentioned}/${a.total}</div><div class="d">ذُكرت برجة · ومصادر burjah.com في ${a.source_cited} إجابة</div></div>
+    <div class="card kpi"><div class="l">زيارات من ChatGPT (30 يوم)</div><div class="v">${fmt(D.ai_traffic.m30.sessions)}</div><div class="d">${D.ai_traffic.m30.txns} معاملة · السنة: ${fmt(D.ai_traffic.y365.sessions)} زيارة و${D.ai_traffic.y365.txns} معاملة</div></div>
+    <div class="card kpi"><div class="l">إعلانات ChatGPT في السعودية</div><div class="v">متاحة</div><div class="d">Ads Manager self-service · 89 دولة · ظهور لمستخدمي Free/Go فقط</div></div>
+  </div>
+  <div class="two" style="margin-top:14px">
+    <div class="card"><h3>الأسئلة التي نُختبر فيها (20 ديسمبر)</h3>${a.rows.map(r=>`<div class="prompt"><span class="${r.brand?'ok':'no'}">${r.brand?'✓':'✗'}</span><div style="flex:1"><div>${r.prompt}</div><div class="muted" style="font-size:11px">${r.kind}${r.competitors.length?' · منافسون: '+r.competitors.join(', '):''}</div></div>${r.source?'<span class="chip p2">مصدرنا</span>':''}</div>`).join('')}</div>
+    <div>
+      <div class="card"><h3>تطور الذكر أسبوعياً</h3>${sp}<div class="muted" style="font-size:12px;margin-top:6px">AI Overviews: من 8/12 (29 نوفمبر) إلى 11/12 (20 ديسمبر).</div></div>
+      <div class="card" style="margin-top:12px"><h3>خطة محركات الذكاء</h3>
+        <ul style="margin:0;padding-inline-start:18px;line-height:1.9;font-size:13px">
+          <li>صفحات أسئلة/أجوبة بنفس صياغة بحث الأمهات (المقاس، السعر، الاستبدال، العيد).</li>
+          <li>جدول مقاسات واضح في صفحة المنتج + الدليل.</li>
+          <li>مصادر خارجية يقرأها الذكاء: Google Business Profile للفرعين، التقييمات، القوائم والمتاجر.</li>
+          <li>متتبع «سمعة» لا يقيس ChatGPT/Gemini منذ 25 أكتوبر — يحتاج إصلاحاً.</li>
+          <li>إعلانات ChatGPT: تجربة يناير 40–50 ر.س/يوم عبر UTM، التوسع في رمضان إذا CPA ≤ 77.</li>
+        </ul></div>
+    </div>
+  </div>`;
+}
+
+const WEEKS={w0:'23–30 ديسمبر (تنفيذ فوري)',w1:'31 ديسمبر – 8 يناير (نشر وفهرسة)',w2:'9–20 يناير (بداية شعبان)',w3:'20 يناير – 7 فبراير (تسخين)',w4:'8 فبراير – 9 مارس (رمضان)',w5:'10–15 مارس (العيد)'};
+function renderPlan(){
+  const total=D.tasks.length, done=D.tasks.filter(t=>t.status==='done').length;
+  let html=`<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>إنجاز الخطة</b><span>${done}/${total}</span></div><div class="bar"><i style="width:${done/total*100}%"></i></div></div>`;
+  Object.keys(WEEKS).forEach(w=>{
+    const ts=D.tasks.filter(t=>t.week===w); if(!ts.length) return;
+    const d=ts.filter(t=>t.status==='done').length;
+    html+=`<div class="week"><h3>${WEEKS[w]} <span class="muted" style="font-weight:400">· ${d}/${ts.length}</span></h3>`+
+      ts.map(t=>`<div class="task ${t.status==='done'?'done':''}">
+        <input type="checkbox" ${t.status==='done'?'checked':''} onchange="toggleTask('${t.id}',this.checked)">
+        <div style="flex:1"><div class="ttl">${t.title}</div><div class="det">${t.detail}</div>
+        <div class="meta"><span class="chip ${t.priority.toLowerCase()}">${t.priority}</span><span class="chip st-${t.status}">${stName(t.status)}</span><span class="muted">${t.owner||''}</span><span class="muted">${t.due||''}</span>${t.impact?`<span class="muted">· الأثر: ${t.impact}</span>`:''}</div></div></div>`).join('')+`</div>`;
+  });
+  $('#view').innerHTML=html;
+}
+
+function renderAds(){
+  const camps=D.campaigns||[];
+  $('#view').innerHTML=`
+  <div class="card"><h3>حالة الحساب</h3><div class="muted">الحساب 1839011633 · كل الحملات متوقفة · الإنفاق آخر 30 يوماً = <b>0 ر.س</b>. أهداف التحويل: <b>purchase فقط</b> (تم 23 ديسمبر).</div></div>
+  <h2>الحملات الجاهزة</h2>
+  ${camps.map(c=>`<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <div><b>${c.name}</b><div class="muted" style="font-size:12px">${c.type} · ${c.bidding||''}</div></div>
+      <div style="text-align:left"><span class="chip p1">${c.status}</span><div class="muted" style="font-size:12px">${c.daily_budget_sar} ر.س/يوم</div></div></div>
+      ${c.notes?`<div class="det muted" style="margin-top:6px">${c.notes}</div>`:''}
+      ${c.rsa?`<div style="margin-top:8px"><div class="muted" style="font-size:12px">عناوين: ${c.rsa.headlines.slice(0,4).join(' · ')} … (${c.rsa.headlines.length})</div></div>`:''}
+      <div style="margin-top:8px"><button class="btn sm" onclick="launchReq('${c.name}')">اطلب إنشاء هذه الحملة (PAUSED)</button></div>
+    </div>`).join('')}
+  <h2>ميزانية الموسم المقترحة</h2>
+  <div class="tablewrap"><table><thead><tr><th>الفترة</th><th>الميزانية اليومية</th><th>الإجمالي التقديري</th><th>الهدف</th></tr></thead><tbody>
+    <tr><td>5–15 يناير</td><td>80 ر.س</td><td>~1,040 ر.س</td><td>اختبار البراند + Shopping</td></tr>
+    <tr><td>16 يناير–7 فبراير</td><td>150 ر.س</td><td>~3,450 ر.س</td><td>تسخين قبل رمضان</td></tr>
+    <tr><td>8 فبراير–9 مارس</td><td>300 ر.س</td><td>~9,000 ر.س</td><td>ذروة رمضان</td></tr>
+    <tr><td>10–15 مارس</td><td>120 ر.س</td><td>~720 ر.س</td><td>دفعة العيد</td></tr>
+    <tr><td colspan="2"><b>الإجمالي</b></td><td><b>~14,200 ر.س</b></td><td>+ تجربة ChatGPT 1,200–1,500 ر.س</td></tr>
+  </tbody></table></div>
+  <div class="card" style="margin-top:12px"><b>نقطة التعادل:</b> CPA 65–77 ر.س · ROAS 3.9–4.4× (هامش المساهمة 65–77 ر.س/طلب). المتوقع: 200–280 طلباً · 60–85 ألف ر.س · ROAS 4.3–5.5×.</div>
+  ${(D.launch_requests||[]).length?`<div class="card" style="margin-top:12px"><h3>طلبات الإطلاق</h3>${D.launch_requests.map(r=>`<div class="prompt"><span>${r.campaign}</span><span class="muted" style="margin-inline-start:auto">${r.at}</span></div>`).join('')}</div>`:''}`;
+}
+
+function renderStock(){
+  const rows=D.stock||[];
+  $('#view').innerHTML=`<div class="tablewrap"><table><thead><tr><th>المجموعة</th><th>عدد المنتجات</th><th>المخزون الآن</th><th>نافد/مخفي</th><th>مبيعات الموسم 2026 (وحدات)</th><th>تغطية (مرات)</th></tr></thead><tbody>
+    ${rows.map(r=>{const c=r.cover===null?'':(r.cover>=1.5?'pos-g':r.cover>=0.8?'pos-a':'pos-r');return `<tr><td>${r.group}</td><td>${r.products}</td><td>${fmt(r.stock)}</td><td>${r.out_products}</td><td>${fmt(r.season_units)}</td><td class="${c}">${r.cover===null?'—':r.cover+'×'}</td></tr>`}).join('')}
+  </tbody></table></div>
+  <div class="card" style="margin-top:12px"><b>تنبيه:</b> الإكسسوارات (سكارف · سبحة · قلم) تُباع مع الثياب في الموسم — 12 صنفاً نافداً والسبحة 8 حبات فقط. بربتوز الهيبة 20 حبة بعد بيع 158. القرار قبل 15 يناير.</div>`;
+}
+
+function renderIssues(){
+  const its=D.issues||[];
+  const order={P0:0,P1:1,P2:2,P3:3};
+  its.sort((a,b)=>order[a.p]-order[b.p]);
+  $('#view').innerHTML=`<div class="tablewrap" style="max-height:none"><table><thead><tr><th>الأولوية</th><th>المشكلة</th><th>الحالة</th><th>التفاصيل</th><th>الإجراء</th></tr></thead><tbody>
+    ${its.map(i=>`<tr><td><span class="chip ${i.p.toLowerCase()}">${i.p}</span></td><td><b>${i.t}</b></td><td><span class="chip st-${i.status}">${stName(i.status)}</span></td><td class="muted" style="max-width:380px">${i.detail}</td><td>${i.action}</td></tr>`).join('')}
+  </tbody></table></div>
+  <h2>سجل التغييرات</h2>
+  <div class="card"><div class="prompt"><span class="ok">✓</span><div><b>23 ديسمبر 2026</b> — Google Ads: إيقاف مزايدة أهداف PAGE_VIEW~WEBSITE و ADD_TO_CART~WEBSITE (أصبح purchase فقط). <span class="muted">تحقق: customer_conversion_goal → PURCHASE biddable=true والباقي None.</span></div></div></div>`;
+}
+
+function render(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===TAB));
+  ({overview:renderOverview,google:renderGoogle,ai:renderAI,plan:renderPlan,ads:renderAds,stock:renderStock,issues:renderIssues})[TAB]();
+  $('#foot').innerHTML=`آخر تحديث للبيانات: <bdi dir="ltr">${D.generated}</bdi> · كل الأرقام من سلة وGA4 وSearch Console وGoogle Ads وMerchant وMeta · نسخة الجوال — تُحدَّث تلقائياً.`;
+}
+
+async function toggleTask(id,done){
+  try{ await fetch('/api/task',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,done})}); }catch(e){}
+  const t=D.tasks.find(x=>x.id===id); if(t){ t.status=done?'done':'todo'; render(); toast(done?'تم تسجيل الإنجاز ✓':'أُعيدت للمهام'); }
+}
+async function launchReq(name){
+  toast('نسخة الجوال للعرض فقط — اطلب الإطلاق من هرمز في تيليجرام');
+}
+async function refresh(){
+  const b=$('#refresh'); b.disabled=true; b.textContent='جاري التحديث…';
+  try{ const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ D=await r.json(); renderCountdown(); render(); toast('تم تحديث البيانات'); } else toast('لا يوجد تحديث جديد'); }
+  catch(e){ toast('لا يوجد تحديث جديد'); }
+  b.disabled=false; b.textContent='تحديث البيانات';
+}
+
+(async function init(){
+  $('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;render()});
+  $('#refresh').onclick=refresh;
+  D=window.__DATA__;
+  $('#gen').innerHTML='آخر تحديث: <bdi dir="ltr">'+D.generated+'</bdi>';
+  renderCountdown(); render();
+})();
+</script>
+</body>
+</html>
