@@ -360,11 +360,31 @@ async function toggleTask(id,done){
 async function launchReq(name){
   toast('نسخة العرض — اطلب الإطلاق من هرمز في المحادثة');
 }
+let refreshBusy=false;
 async function refresh(){
-  const b=$('#refresh'); b.disabled=true; b.textContent='جاري التحديث…';
-  try{ const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ const j=await r.json(); if(j && j.generated && j.generated===D.generated){ toast('الأرقام محدَّثة — آخر تحديث '+D.generated); } else { D=j; $('#gen').innerHTML='آخر تحديث: <bdi dir="ltr">'+D.generated+'</bdi>'; renderCountdown(); render(); toast('تم تحديث البيانات'); } } else toast('لا يوجد تحديث جديد'); }
-  catch(e){ toast('لا يوجد تحديث جديد'); }
-  b.disabled=false; b.textContent='تحديث البيانات';
+  if(refreshBusy) return;
+  const b=$('#refresh'); refreshBusy=true; b.disabled=true; b.textContent='جاري التحديث…';
+  const gen0=D.generated;
+  let sent=false;
+  try{ const t=await fetch('https://burjah-hook.burjah.workers.dev/season/refresh',{method:'POST',mode:'cors'}); sent=t.ok; }catch(e){}
+  if(!sent){ toast('تعذّر إرسال طلب التحديث — تحقق من الإنترنت'); b.disabled=false; b.textContent='تحديث البيانات'; refreshBusy=false; return; }
+  const t0=Date.now(); let ok=false;
+  while(Date.now()-t0 < 300000){
+    await new Promise(function(r){ setTimeout(r, 5000); });
+    try{
+      const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+      if(r.ok){
+        const j=await r.json();
+        if(j && j.generated && j.generated!==gen0){
+          D=j; $('#gen').innerHTML='آخر تحديث: <bdi dir="ltr">'+D.generated+'</bdi>'; renderCountdown(); render();
+          toast('تم تحديث البيانات — '+j.generated); ok=true; break;
+        }
+      }
+    }catch(e){}
+    b.textContent='جاري التحديث… '+Math.round((Date.now()-t0)/1000)+'ث';
+  }
+  if(!ok) toast('ما وصل تحديث — تأكد جهاز المكتب شغال أو جرّب بعد شوي');
+  b.disabled=false; b.textContent='تحديث البيانات'; refreshBusy=false;
 }
 
 (async function init(){
@@ -382,6 +402,8 @@ async function refresh(){
 (function(){
   async function autoFresh(){
     try{
+      const btn=document.getElementById('refresh');
+      if(btn && btn.disabled) return;
       const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
       if(!r.ok) return;
       const j=await r.json();
