@@ -353,9 +353,13 @@ async function copyCmd(id,btn){
   toast(ok? 'نُسخ الأمر — الصقه لهِرمس في المحادثة أو تيليجرام':'انسخ الأمر يدوياً: '+txt);
   try{ if(navigator.clipboard && navigator.clipboard.readText){} }catch(e){}
 }
+function _locDone(){ try{ return JSON.parse(localStorage.getItem('burjah_done')||'{}') }catch(e){ return {} } }
 async function toggleTask(id,done){
-  const r=await fetch('/api/task',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,done})});
-  if(r.ok){ const t=D.tasks.find(x=>x.id===id); t.status=done?'done':'todo'; render(); toast(done?'تم تسجيل الإنجاز ✓':'أُعيدت للمهام'); }
+  const t=D.tasks.find(x=>x.id===id); if(!t) return;
+  t.status=done?'done':'todo';
+  const m=_locDone(); if(done){ m[id]=1 } else { delete m[id] }
+  try{ localStorage.setItem('burjah_done', JSON.stringify(m)) }catch(e){}
+  render(); toast(done?'تم تسجيل الإنجاز ✓ (محفوظ على جهازك)':'أُعيدت للمهام');
 }
 async function launchReq(name){
   toast('نسخة العرض — اطلب الإطلاق من هرمز في المحادثة');
@@ -392,7 +396,7 @@ async function refresh(){
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;render()});
   $('#refresh').onclick=refresh;
   if(location.hash){TAB=location.hash.slice(1)}
-  D=window.__DATA__;
+  D=window.__DATA__; { const _m=_locDone(); D.tasks.forEach(t=>{ if(_m[t.id]) t.status='done' }); }
   $('#gen').innerHTML='آخر تحديث: <bdi dir="ltr">'+D.generated+'</bdi>';
   renderCountdown(); render();
 })();
